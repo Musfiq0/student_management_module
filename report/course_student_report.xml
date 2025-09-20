@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Course-Student Report Action -->
+    <record id="action_course_student_report" model="ir.actions.act_window">
+        <field name="name">Course Students Report</field>
+        <field name="res_model">student_management.course</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_course_student_report_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No course data to display!
+            </p>
+            <p>
+                This report shows all courses with their enrolled students.
+            </p>
+        </field>
+    </record>
+
+    <!-- Course-Student Report Tree View -->
+    <record id="view_course_student_report_tree" model="ir.ui.view">
+        <field name="name">course.student.report.tree</field>
+        <field name="model">student_management.course</field>
+        <field name="arch" type="xml">
+            <list string="Course Students Report" create="false" edit="false">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="credit"/>
+                <field name="student_count" string="Enrolled Students"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Detailed Course-Student Report View -->
+    <record id="view_detailed_course_student_report" model="ir.ui.view">
+        <field name="name">detailed.course.student.report</field>
+        <field name="model">student_management.course</field>
+        <field name="arch" type="xml">
+            <form string="Course Details with Students" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h3>
+                            Code: <field name="code" readonly="1"/>
+                        </h3>
+                    </div>
+
+                    <group>
+                        <group string="Course Information">
+                            <field name="credit" readonly="1"/>
+                            <field name="student_count" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Course Description">
+                        <field name="description" readonly="1" nolabel="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Enrolled Students">
+                            <field name="student_ids" readonly="1">
+                                <list>
+                                    <field name="roll_no"/>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="department"/>
+                                    <field name="course_count" string="Total Courses"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Report PDF Template -->
+    <record id="report_course_students_pdf" model="ir.actions.report">
+        <field name="name">Course Students Report</field>
+        <field name="model">student_management.course</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">student_management.report_course_students_template</field>
+        <field name="report_file">student_management.report_course_students_template</field>
+        <field name="binding_model_id" ref="model_student_management_course"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- PDF Report Template -->
+    <template id="report_course_students_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="course">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Course Report: <span t-field="course.name"/></h2>
+                        
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Course Code:</strong> <span t-field="course.code"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Credits:</strong> <span t-field="course.credit"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt16 mb16">
+                            <div class="col-12">
+                                <strong>Description:</strong>
+                                <p t-field="course.description"/>
+                            </div>
+                        </div>
+
+                        <h3>Enrolled Students (<span t-esc="len(course.student_ids)"/> students)</h3>
+                        
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Student Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Total Courses</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="course.student_ids" t-as="student">
+                                    <tr>
+                                        <td><span t-field="student.roll_no"/></td>
+                                        <td><span t-field="student.name"/></td>
+                                        <td><span t-field="student.email"/></td>
+                                        <td><span t-field="student.department"/></td>
+                                        <td><span t-field="student.course_count"/></td>
+                                    </tr>
+                                </t>
+                                <t t-if="not course.student_ids">
+                                    <tr>
+                                        <td colspan="5" class="text-center">
+                                            <em>No students enrolled in this course</em>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

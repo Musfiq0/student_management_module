@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Course List View -->
+    <record id="view_course_list" model="ir.ui.view">
+        <field name="name">student_management.course.list</field>
+        <field name="model">student_management.course</field>
+        <field name="arch" type="xml">
+            <list string="Courses">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="credit"/>
+                <field name="student_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Course Form View -->
+    <record id="view_course_form" model="ir.ui.view">
+        <field name="name">student_management.course.form</field>
+        <field name="model">student_management.course</field>
+        <field name="arch" type="xml">
+            <form string="Course">
+                <header>
+                    <button name="action_show_enrolled_students" 
+                            string="Show Enrolled Students" 
+                            type="object" 
+                            class="oe_highlight"
+                            icon="fa-users"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" 
+                                name="action_show_enrolled_students"
+                                icon="fa-users">
+                            <field string="Students" name="student_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    
+                    <group>
+                        <group string="Course Information">
+                            <field name="name" placeholder="Enter course name"/>
+                            <field name="code" placeholder="Enter course code"/>
+                            <field name="credit"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <group string="Course Description">
+                        <field name="description" placeholder="Enter course description..." nolabel="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Enrolled Students">
+                            <field name="student_ids">
+                                <list editable="bottom">
+                                    <field name="roll_no"/>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="department"/>
+                                    <field name="course_count"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Course Search View -->
+    <record id="view_course_search" model="ir.ui.view">
+        <field name="name">student_management.course.search</field>
+        <field name="model">student_management.course</field>
+        <field name="arch" type="xml">
+            <search string="Search Courses">
+                <field name="name" string="Course Name"/>
+                <field name="code" string="Course Code"/>
+                <field name="student_ids" string="Students"/>
+                
+                <filter string="Active Courses" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Inactive Courses" name="inactive" domain="[('active', '=', False)]"/>
+                <filter string="High Credit Courses" name="high_credit" domain="[('credit', '>=', 3)]"/>
+                
+                <group expand="1" string="Group By">
+                    <filter string="Credits" name="group_credit" context="{'group_by':'credit'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Course Action -->
+    <record id="action_course" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">student_management.course</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_course_search"/>
+        <field name="context">{'default_active': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first course!
+            </p>
+            <p>
+                Add courses to the system and manage student enrollments.
+            </p>
+        </field>
+    </record>
+
+</odoo>

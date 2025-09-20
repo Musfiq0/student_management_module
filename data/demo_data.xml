@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Demo Courses -->
+        <record id="course_computer_science_101" model="student_management.course">
+            <field name="name">Introduction to Computer Science</field>
+            <field name="code">CS101</field>
+            <field name="credit">3</field>
+            <field name="description">Fundamental concepts of computer science including programming, algorithms, and data structures.</field>
+        </record>
+
+        <record id="course_mathematics_201" model="student_management.course">
+            <field name="name">Advanced Mathematics</field>
+            <field name="code">MATH201</field>
+            <field name="credit">4</field>
+            <field name="description">Advanced mathematical concepts including calculus, linear algebra, and discrete mathematics.</field>
+        </record>
+
+        <record id="course_physics_101" model="student_management.course">
+            <field name="name">General Physics</field>
+            <field name="code">PHY101</field>
+            <field name="credit">3</field>
+            <field name="description">Introduction to fundamental physics principles including mechanics, thermodynamics, and electromagnetism.</field>
+        </record>
+
+        <record id="course_database_301" model="student_management.course">
+            <field name="name">Database Systems</field>
+            <field name="code">DB301</field>
+            <field name="credit">3</field>
+            <field name="description">Database design, SQL, normalization, and advanced database management concepts.</field>
+        </record>
+
+        <record id="course_web_development_401" model="student_management.course">
+            <field name="name">Web Development</field>
+            <field name="code">WEB401</field>
+            <field name="credit">4</field>
+            <field name="description">Full-stack web development including HTML, CSS, JavaScript, and server-side technologies.</field>
+        </record>
+
+        <!-- Demo Students -->
+        <record id="student_john_doe" model="student_management.student">
+            <field name="name">John Doe</field>
+            <field name="email">john.doe@university.edu</field>
+            <field name="roll_no">2024001</field>
+            <field name="department">Computer Science</field>
+        </record>
+
+        <record id="student_jane_smith" model="student_management.student">
+            <field name="name">Jane Smith</field>
+            <field name="email">jane.smith@university.edu</field>
+            <field name="roll_no">2024002</field>
+            <field name="department">Mathematics</field>
+        </record>
+
+        <record id="student_bob_johnson" model="student_management.student">
+            <field name="name">Bob Johnson</field>
+            <field name="email">bob.johnson@university.edu</field>
+            <field name="roll_no">2024003</field>
+            <field name="department">Physics</field>
+        </record>
+
+        <record id="student_alice_brown" model="student_management.student">
+            <field name="name">Alice Brown</field>
+            <field name="email">alice.brown@university.edu</field>
+            <field name="roll_no">2024004</field>
+            <field name="department">Computer Science</field>
+        </record>
+
+        <record id="student_charlie_wilson" model="student_management.student">
+            <field name="name">Charlie Wilson</field>
+            <field name="email">charlie.wilson@university.edu</field>
+            <field name="roll_no">2024005</field>
+            <field name="department">Engineering</field>
+        </record>
+
+        <record id="student_diana_davis" model="student_management.student">
+            <field name="name">Diana Davis</field>
+            <field name="email">diana.davis@university.edu</field>
+            <field name="roll_no">2024006</field>
+            <field name="department">Mathematics</field>
+        </record>
+
+    </data>
+
+    <!-- Many2Many relationships (enrollments) -->
+    <data noupdate="1">
+        <!-- John Doe enrollments -->
+        <record id="enrollment_john_cs101" model="student_management.student">
+            <field name="id" ref="student_john_doe"/>
+            <field name="course_ids" eval="[(4, ref('course_computer_science_101'))]"/>
+        </record>
+
+        <record id="enrollment_john_math201" model="student_management.student">
+            <field name="id" ref="student_john_doe"/>
+            <field name="course_ids" eval="[(4, ref('course_mathematics_201'))]"/>
+        </record>
+
+        <record id="enrollment_john_db301" model="student_management.student">
+            <field name="id" ref="student_john_doe"/>
+            <field name="course_ids" eval="[(4, ref('course_database_301'))]"/>
+        </record>
+
+        <!-- Jane Smith enrollments -->
+        <record id="enrollment_jane_math201" model="student_management.student">
+            <field name="id" ref="student_jane_smith"/>
+            <field name="course_ids" eval="[(4, ref('course_mathematics_201'))]"/>
+        </record>
+
+        <record id="enrollment_jane_phy101" model="student_management.student">
+            <field name="id" ref="student_jane_smith"/>
+            <field name="course_ids" eval="[(4, ref('course_physics_101'))]"/>
+        </record>
+
+        <!-- Bob Johnson enrollments -->
+        <record id="enrollment_bob_phy101" model="student_management.student">
+            <field name="id" ref="student_bob_johnson"/>
+            <field name="course_ids" eval="[(4, ref('course_physics_101'))]"/>
+        </record>
+
+        <record id="enrollment_bob_math201" model="student_management.student">
+            <field name="id" ref="student_bob_johnson"/>
+            <field name="course_ids" eval="[(4, ref('course_mathematics_201'))]"/>
+        </record>
+
+        <!-- Alice Brown enrollments -->
+        <record id="enrollment_alice_cs101" model="student_management.student">
+            <field name="id" ref="student_alice_brown"/>
+            <field name="course_ids" eval="[(4, ref('course_computer_science_101'))]"/>
+        </record>
+
+        <record id="enrollment_alice_db301" model="student_management.student">
+            <field name="id" ref="student_alice_brown"/>
+            <field name="course_ids" eval="[(4, ref('course_database_301'))]"/>
+        </record>
+
+        <record id="enrollment_alice_web401" model="student_management.student">
+            <field name="id" ref="student_alice_brown"/>
+            <field name="course_ids" eval="[(4, ref('course_web_development_401'))]"/>
+        </record>
+
+        <!-- Charlie Wilson enrollments -->
+        <record id="enrollment_charlie_cs101" model="student_management.student">
+            <field name="id" ref="student_charlie_wilson"/>
+            <field name="course_ids" eval="[(4, ref('course_computer_science_101'))]"/>
+        </record>
+
+        <record id="enrollment_charlie_phy101" model="student_management.student">
+            <field name="id" ref="student_charlie_wilson"/>
+            <field name="course_ids" eval="[(4, ref('course_physics_101'))]"/>
+        </record>
+
+        <!-- Diana Davis enrollments -->
+        <record id="enrollment_diana_math201" model="student_management.student">
+            <field name="id" ref="student_diana_davis"/>
+            <field name="course_ids" eval="[(4, ref('course_mathematics_201'))]"/>
+        </record>
+
+        <record id="enrollment_diana_web401" model="student_management.student">
+            <field name="id" ref="student_diana_davis"/>
+            <field name="course_ids" eval="[(4, ref('course_web_development_401'))]"/>
+        </record>
+
+    </data>
+</odoo>
